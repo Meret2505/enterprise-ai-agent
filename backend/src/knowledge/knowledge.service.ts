@@ -19,6 +19,14 @@ export class KnowledgeService {
     });
   }
 
+  async createDocumentRecord(filename: string): Promise<number> {
+    const res = await this.pool.query(
+      'INSERT INTO knowledge_documents (filename,status) VALUES ($1,$2) RETURNING id',
+      [filename, 'processing'],
+    );
+    return res.rows[0].id;
+  }
+
   async onModuleInit() {
     // Проверяем соединение с базой данных при инициализации модуля
     try {
